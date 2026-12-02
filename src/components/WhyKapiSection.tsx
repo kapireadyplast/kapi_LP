@@ -31,7 +31,7 @@ const PILLARS = [
 
 export function WhyKapiSection() {
   return (
-    <section id="why-kapi" className="border-b border-slate-200 bg-white py-16 lg:py-20">
+    <section id="why-kapi" className="bg-white py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-end">
           <div className="max-w-2xl">

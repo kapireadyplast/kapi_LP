@@ -14,9 +14,13 @@ const INQUIRY_ROLE_OPTIONS = [
 
 interface ContactInquirySectionProps {
   selectedProduct: string;
+  prefilledMessage?: string;
 }
 
-export function ContactInquirySection({ selectedProduct }: ContactInquirySectionProps) {
+export function ContactInquirySection({
+  selectedProduct,
+  prefilledMessage = "",
+}: ContactInquirySectionProps) {
   const [products, setProducts] = useState<ProductItem[]>(KAPI_PRODUCTS);
   const [formState, setFormState] = useState({
     name: "",
@@ -48,10 +52,14 @@ export function ContactInquirySection({ selectedProduct }: ContactInquirySection
   ];
 
   useEffect(() => {
-    if (selectedProduct) {
-      setFormState((prev) => ({ ...prev, product: selectedProduct }));
+    if (selectedProduct || prefilledMessage) {
+      setFormState((prev) => ({
+        ...prev,
+        ...(selectedProduct ? { product: selectedProduct } : {}),
+        ...(prefilledMessage ? { message: prefilledMessage } : {}),
+      }));
     }
-  }, [selectedProduct]);
+  }, [selectedProduct, prefilledMessage]);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
