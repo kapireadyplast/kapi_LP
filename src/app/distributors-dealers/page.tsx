@@ -2,8 +2,9 @@
 
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, MapPin, Phone, Search, Warehouse, Store, ArrowUpRight } from "lucide-react";
+import { MapPin, Phone, Search, Warehouse, Store, ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { Footer } from "@/components/Footer";
 import { KAPI_DEALERS, DealerItem } from "@/data/kapiData";
 import { fetchPublicDealers } from "@/lib/kapiApi";
@@ -48,45 +49,30 @@ export default function DistributorsDealersPage() {
     <div className="flex min-h-screen flex-col bg-white text-slate-900">
       <Navbar />
       <main className="flex-1 bg-slate-50">
-        <div className="border-b border-slate-200 bg-white py-10">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-              <div>
-                <Link
-                  href="/"
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900"
-                >
-                  <ArrowLeft className="h-3.5 w-3.5" />
-                  <span>Back to Home</span>
-                </Link>
-                <h1 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-                  Authorized Distributors &amp; Dealers
-                </h1>
-                <p className="mt-1.5 max-w-2xl text-sm text-slate-600">
-                  Find verified Kapi Ready Plast distributors and retail dealers near your project
-                  location. Network directory syncs directly with our distribution portal.
-                </p>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <span className="rounded border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-medium text-slate-600">
-                  {loading
-                    ? "Syncing network..."
-                    : isLive
-                    ? "Live Portal Network"
-                    : "Verified Gujarat Network"}
-                </span>
-                <Link
-                  href="/#contact"
-                  className="inline-flex items-center gap-1.5 rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
-                >
-                  <span>Become a Partner</span>
-                  <ArrowUpRight className="h-4 w-4" />
-                </Link>
-              </div>
-            </div>
+        <PageHeroBanner
+          badge="3-Tier B2B Network"
+          title="Authorized Distributors & Dealers"
+          subtitle="Find verified Kapi Ready Plast distributors and retail dealers near your project location. Network directory syncs directly with our distribution portal."
+          image="/images/hero/hero-banner-2.webp"
+          imageAlt="Commercial construction site and Kapi distribution network"
+        >
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="rounded border border-white/20 bg-white/10 px-3 py-1.5 text-xs font-medium text-slate-100 backdrop-blur-xs">
+              {loading
+                ? "Syncing network..."
+                : isLive
+                ? "Live Portal Network"
+                : "Verified Gujarat Network"}
+            </span>
+            <Link
+              href="/#contact"
+              className="inline-flex items-center gap-1.5 rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
+            >
+              <span>Become a Partner</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </Link>
           </div>
-        </div>
+        </PageHeroBanner>
 
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
           <div className="flex flex-col justify-between gap-4 rounded-md border border-slate-200 bg-white p-4 sm:flex-row sm:items-center">

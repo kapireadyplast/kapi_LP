@@ -35,9 +35,9 @@ export function ProductCatalog({ onSelectProduct }: ProductCatalogProps) {
       : products.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="products" className="border-b border-slate-200 bg-white py-16 lg:py-20">
+    <section id="products" className="bg-white py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-6 border-b border-slate-200 pb-6 md:flex-row md:items-end">
+        <div className="flex flex-col justify-between gap-6 pb-2 md:flex-row md:items-end">
           <div>
             <p className="text-xs font-medium uppercase tracking-wider text-blue-600">
               Product Catalog

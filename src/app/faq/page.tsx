@@ -1,9 +1,9 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
-import { ArrowLeft, ChevronDown, HelpCircle } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { Footer } from "@/components/Footer";
 
 const FAQS = [
@@ -35,31 +35,16 @@ export default function FaqPage() {
   return (
     <div className="flex min-h-screen flex-col bg-white text-slate-900">
       <Navbar />
-      <main className="flex-1 bg-slate-50 py-12">
-        <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-          <Link
-            href="/"
-            className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" />
-            <span>Back to Home</span>
-          </Link>
-
-          <div className="mt-4 flex items-center gap-2.5">
-            <div className="inline-flex h-9 w-9 items-center justify-center rounded border border-slate-200 bg-white text-blue-600">
-              <HelpCircle className="h-5 w-5" />
-            </div>
-            <div>
-              <h1 className="text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-                Frequently Asked Questions
-              </h1>
-              <p className="text-sm text-slate-600">
-                Common questions about Kapi Ready Plast products, usage, and dealership.
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-8 space-y-3">
+      <main className="flex-1 bg-slate-50">
+        <PageHeroBanner
+          badge="Support & Technical Guide"
+          title="Frequently Asked Questions"
+          subtitle="Common questions about Kapi Ready Plast products, application grades, bulk orders, and dealership."
+          image="/images/hero/about-plaster.webp"
+          imageAlt="Ready mix plaster finishing on AAC block wall"
+        />
+        <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 lg:px-8">
+          <div className="space-y-3">
             {FAQS.map((item, idx) => {
               const isOpen = openIndex === idx;
               return (

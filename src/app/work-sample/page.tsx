@@ -1,7 +1,8 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Building2, Check, Layers } from "lucide-react";
+import { ArrowRight, Building2, Check, Layers } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { Footer } from "@/components/Footer";
 
 const WORK_SAMPLES = [
@@ -60,24 +61,13 @@ export default function WorkSamplePage() {
     <div className="flex min-h-screen flex-col bg-white text-slate-900">
       <Navbar />
       <main className="flex-1 bg-slate-50">
-        <div className="border-b border-slate-200 bg-white py-10">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Back to Home</span>
-            </Link>
-            <h1 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-              Work Samples &amp; Site Applications
-            </h1>
-            <p className="mt-1.5 max-w-2xl text-sm text-slate-600">
-              Proven on-site applications of Kapi Ready Plast adhesives, block mortar, and ready-mix
-              plaster across Gujarat.
-            </p>
-          </div>
-        </div>
+        <PageHeroBanner
+          badge="Project Showcase"
+          title="Work Samples & Site Applications"
+          subtitle="Proven on-site applications of Kapi Ready Plast adhesives, block mortar, and ready-mix plaster across Gujarat."
+          image="/images/hero/hero-site.webp"
+          imageAlt="Tile and masonry site applications"
+        />
 
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid gap-6 md:grid-cols-2">

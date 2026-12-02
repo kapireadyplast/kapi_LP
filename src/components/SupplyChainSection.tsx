@@ -8,7 +8,7 @@ const MODULE_ICONS = [FileText, Boxes, ReceiptIndianRupee, Ticket];
 
 export function SupplyChainSection() {
   return (
-    <section id="supply-chain" className="border-b border-slate-200 bg-slate-50 py-16 lg:py-20">
+    <section id="supply-chain" className="bg-slate-50 py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl">
           <p className="text-xs font-medium uppercase tracking-wider text-blue-600">
