@@ -48,6 +48,9 @@ export const KAPI_CONTACT = {
   phoneHref: "tel:+919572995730",
   email: "kapireadyplast@gmail.com",
   emailHref: "mailto:kapireadyplast@gmail.com",
+  facebookUrl:
+    "https://www.facebook.com/people/Kapi-Ready-Plast/61586043624515/?rdid=42rYhdfKB1a3MSzd&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1BubNDuziT%2F",
+  instagramUrl: "https://www.instagram.com/kapireadyplast?igsi=MXZ5bndmaWpsdmYwcw%3D%3D",
 };
 
 export const KAPI_STORY = {

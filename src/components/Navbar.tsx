@@ -178,7 +178,7 @@ export function Navbar() {
 
             {productsOpen && (
               <div className="absolute top-full left-0 z-50 pt-1.5">
-                <div className="w-68 rounded-md border border-slate-200 bg-white py-1.5 shadow-sm">
+                <div className="w-[640px] rounded-md border border-slate-200 bg-white py-1.5 shadow-sm">
                   <Link
                     href="/products"
                     onClick={() => setProductsOpen(false)}
@@ -187,19 +187,19 @@ export function Navbar() {
                     <span>All Products ({products.length})</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
-                  <div className="max-h-72 overflow-y-auto py-1">
+                  <div className="kapi-thin-scroll grid max-h-[70vh] grid-cols-2 gap-x-2 overflow-y-auto p-1.5">
                     {products.map((product) => (
                       <Link
                         key={product.id}
                         href={`/products/${product.slug}`}
                         onClick={() => setProductsOpen(false)}
-                        className="flex items-center justify-between px-4 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus:outline-none"
+                        className="flex items-center justify-between gap-2 rounded px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus:outline-none"
                       >
-                        <span className="flex items-center gap-2 truncate">
+                        <span className="flex items-center gap-2">
                           <Package className="h-3.5 w-3.5 shrink-0 text-slate-400" />
-                          <span className="truncate">{product.name}</span>
+                          <span>{product.name}</span>
                         </span>
-                        <span className="ml-2 shrink-0 text-[11px] text-slate-400">
+                        <span className="shrink-0 text-[11px] text-slate-400">
                           {product.grade}
                         </span>
                       </Link>
@@ -235,7 +235,7 @@ export function Navbar() {
             <ArrowUpRight className="h-4 w-4" />
           </Link>
           <a
-            href="https://instagram.com"
+            href={KAPI_CONTACT.instagramUrl}
             target="_blank"
             rel="noreferrer"
             aria-label="Instagram"
@@ -248,7 +248,7 @@ export function Navbar() {
             </svg>
           </a>
           <a
-            href="https://facebook.com"
+            href={KAPI_CONTACT.facebookUrl}
             target="_blank"
             rel="noreferrer"
             aria-label="Facebook"

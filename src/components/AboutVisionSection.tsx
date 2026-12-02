@@ -5,7 +5,7 @@ import { Reveal } from "@/components/Reveal";
 
 export function AboutVisionSection() {
   return (
-    <section id="about" className="border-b border-slate-200 bg-white py-16 lg:py-20">
+    <section id="about" className="bg-white py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
           <Reveal className="lg:col-span-6">
@@ -36,7 +36,7 @@ export function AboutVisionSection() {
 
             <div className="mt-6 overflow-hidden rounded-md border border-slate-200 bg-slate-100">
               <img
-                src="/images/hero/about-plaster.jpg"
+                src="/images/hero/about-plaster.webp"
                 alt="AAC block wall finished with smooth ready-mix cement plaster"
                 className="h-52 w-full object-cover"
               />

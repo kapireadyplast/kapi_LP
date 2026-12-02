@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import {
-  ArrowLeft,
   ArrowRight,
   Layers,
   ShieldCheck,
@@ -11,6 +10,7 @@ import {
   Gauge,
 } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { PageHeroBanner } from "@/components/PageHeroBanner";
 import { Footer } from "@/components/Footer";
 
 const SERVICES = [
@@ -57,24 +57,13 @@ export default function OurServicesPage() {
     <div className="flex min-h-screen flex-col bg-white text-slate-900">
       <Navbar />
       <main className="flex-1 bg-slate-50">
-        <div className="border-b border-slate-200 bg-white py-10">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <Link
-              href="/"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-slate-900"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              <span>Back to Home</span>
-            </Link>
-            <h1 className="mt-3 text-2xl font-semibold tracking-tight text-slate-900 sm:text-3xl">
-              Our Services &amp; Site Solutions
-            </h1>
-            <p className="mt-1.5 max-w-2xl text-sm text-slate-600">
-              End-to-end ready-mix construction material solutions engineered for strength,
-              consistency, and faster project execution.
-            </p>
-          </div>
-        </div>
+        <PageHeroBanner
+          badge="Site Solutions"
+          title="Our Services & Site Solutions"
+          subtitle="End-to-end ready-mix construction material solutions engineered for strength, consistency, and faster project execution."
+          image="/images/hero/hero-banner-1.webp"
+          imageAlt="Multi-storey construction site with Kapi Ready Plast solutions"
+        />
 
         <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
