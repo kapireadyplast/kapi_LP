@@ -50,11 +50,11 @@ select,
 }
 
 .animate-kapi-fade-up {
-  animation: kapiFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: kapiFadeUp 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .animate-kapi-fade-up-delay {
-  animation: kapiFadeUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both;
+  animation: kapiFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) 0.1s both;
 }
 
 @media (prefers-reduced-motion: reduce) {

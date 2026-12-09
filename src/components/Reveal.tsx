@@ -5,10 +5,23 @@ import React, { useEffect, useRef, useState } from "react";
 interface RevealProps {
   children: React.ReactNode;
   delayMs?: number;
+  direction?: "up" | "left" | "right" | "scale";
   className?: string;
 }
 
-export function Reveal({ children, delayMs = 0, className = "" }: RevealProps) {
+const HIDDEN_CLASSES: Record<NonNullable<RevealProps["direction"]>, string> = {
+  up: "translate-y-5 opacity-0",
+  left: "-translate-x-6 opacity-0",
+  right: "translate-x-6 opacity-0",
+  scale: "scale-[0.97] translate-y-3 opacity-0",
+};
+
+export function Reveal({
+  children,
+  delayMs = 0,
+  direction = "up",
+  className = "",
+}: RevealProps) {
   const ref = useRef<HTMLDivElement | null>(null);
   const [visible, setVisible] = useState(false);
 
@@ -30,7 +43,7 @@ export function Reveal({ children, delayMs = 0, className = "" }: RevealProps) {
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -30px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
     );
 
     observer.observe(el);
@@ -40,9 +53,12 @@ export function Reveal({ children, delayMs = 0, className = "" }: RevealProps) {
   return (
     <div
       ref={ref}
-      style={{ transitionDelay: `${delayMs}ms` }}
-      className={`transition-all duration-500 ease-out ${
-        visible ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
+      style={{
+        transitionDelay: `${delayMs}ms`,
+        transitionTimingFunction: "cubic-bezier(0.22, 1, 0.36, 1)",
+      }}
+      className={`transition-all duration-[680ms] ${
+        visible ? "translate-x-0 translate-y-0 scale-100 opacity-100" : HIDDEN_CLASSES[direction]
       } ${className}`}
     >
       {children}

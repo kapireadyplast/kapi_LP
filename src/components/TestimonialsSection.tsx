@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Quote, ArrowRight } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 
 const TESTIMONIALS = [
   {
@@ -46,10 +47,10 @@ export function TestimonialsSection() {
         </div>
 
         <div className="mt-8 grid gap-6 md:grid-cols-3">
-          {TESTIMONIALS.map((item) => (
+          {TESTIMONIALS.map((item, idx) => (
+            <Reveal key={item.author} delayMs={idx * 70}>
             <div
-              key={item.author}
-              className="flex flex-col justify-between rounded-md border border-slate-200 bg-slate-50 p-6 transition-colors hover:border-slate-300"
+              className="flex h-full flex-col justify-between rounded-md border border-slate-200 bg-slate-50 p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300"
             >
               <div>
                 <Quote className="h-5 w-5 text-blue-600" />
@@ -62,6 +63,7 @@ export function TestimonialsSection() {
                 <p className="text-xs text-slate-500">{item.role}</p>
               </div>
             </div>
+            </Reveal>
           ))}
         </div>
       </div>

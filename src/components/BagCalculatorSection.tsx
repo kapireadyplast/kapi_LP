@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Calculator, ArrowRight, Package } from "lucide-react";
 import { CustomSelect } from "@/components/CustomSelect";
+import { Reveal } from "@/components/Reveal";
 
 interface BagCalculatorProps {
   onQuoteWithEstimate: (productName: string, note: string) => void;
@@ -68,6 +69,7 @@ export function BagCalculatorSection({ onQuoteWithEstimate }: BagCalculatorProps
   return (
     <section className="bg-slate-50 py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal direction="scale">
         <div className="grid items-center gap-8 rounded-md border border-slate-200 bg-white p-6 sm:p-8 lg:grid-cols-12 lg:p-10">
           <div className="lg:col-span-5">
             <div className="inline-flex items-center gap-2 rounded border border-blue-200 bg-blue-50 px-3 py-1 text-xs font-medium text-blue-700">
@@ -165,6 +167,7 @@ export function BagCalculatorSection({ onQuoteWithEstimate }: BagCalculatorProps
             </div>
           </div>
         </div>
+        </Reveal>
       </div>
     </section>
   );

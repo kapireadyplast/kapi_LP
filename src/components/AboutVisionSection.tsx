@@ -8,7 +8,7 @@ export function AboutVisionSection() {
     <section id="about" className="bg-white py-16 lg:py-20">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-12 lg:items-start">
-          <Reveal className="lg:col-span-6">
+          <Reveal direction="left" className="lg:col-span-6">
             <div className="inline-flex items-center gap-2 rounded border border-slate-200 bg-slate-50 px-3 py-1 text-xs font-medium text-slate-700">
               <Award className="h-3.5 w-3.5 text-[#a24b2a]" />
               <span>Kapi Enterprise • Established 2012</span>
@@ -44,7 +44,7 @@ export function AboutVisionSection() {
           </Reveal>
 
           <div className="grid gap-5 lg:col-span-6">
-            <Reveal delayMs={80}>
+            <Reveal direction="right" delayMs={70}>
               <div className="rounded-md border border-slate-200 bg-slate-50 p-6 transition-colors hover:border-slate-300">
                 <div className="flex items-center gap-2.5">
                   <div className="inline-flex h-8 w-8 items-center justify-center rounded border border-slate-200 bg-white text-blue-600">
@@ -58,7 +58,7 @@ export function AboutVisionSection() {
               </div>
             </Reveal>
 
-            <Reveal delayMs={160}>
+            <Reveal direction="right" delayMs={140}>
               <div className="rounded-md border border-slate-200 bg-slate-50 p-6 transition-colors hover:border-slate-300">
                 <div className="flex items-center gap-2.5">
                   <div className="inline-flex h-8 w-8 items-center justify-center rounded border border-slate-200 bg-white text-blue-600">

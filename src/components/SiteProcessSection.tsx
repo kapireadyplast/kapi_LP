@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Droplets, Layers, CheckSquare, UserCheck, ClipboardList, Truck, ReceiptIndianRupee, Hammer } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 
 const SITE_STEPS = [
   {
@@ -101,12 +102,12 @@ export function SiteProcessSection() {
         </div>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {steps.map((item) => {
+          {steps.map((item, idx) => {
             const Icon = item.icon;
             return (
+              <Reveal key={`${mode}-${item.step}`} delayMs={idx * 60}>
               <div
-                key={item.step}
-                className="rounded-md border border-slate-200 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300"
+                className="h-full rounded-md border border-slate-200 bg-white p-6 transition-all duration-200 hover:-translate-y-0.5 hover:border-slate-300"
               >
                 <div className="flex items-center justify-between">
                   <div className="inline-flex h-10 w-10 items-center justify-center rounded border border-slate-200 bg-slate-50 text-blue-600">
@@ -119,6 +120,7 @@ export function SiteProcessSection() {
                 <h3 className="mt-4 text-base font-semibold text-slate-900">{item.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-slate-600">{item.desc}</p>
               </div>
+              </Reveal>
             );
           })}
         </div>

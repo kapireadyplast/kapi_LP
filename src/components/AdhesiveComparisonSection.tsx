@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import { Check, Minus, ArrowRight } from "lucide-react";
+import { Reveal } from "@/components/Reveal";
 
 const COMPARISON_ROWS = [
   {
@@ -88,6 +89,7 @@ export function AdhesiveComparisonSection() {
           </Link>
         </div>
 
+        <Reveal direction="scale">
         <div className="mt-8 overflow-x-auto rounded-md border border-slate-200">
           <table className="w-full min-w-[680px] border-collapse text-left">
             <thead>
@@ -132,6 +134,7 @@ export function AdhesiveComparisonSection() {
             </tbody>
           </table>
         </div>
+        </Reveal>
       </div>
     </section>
   );
