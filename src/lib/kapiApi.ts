@@ -129,3 +129,36 @@ export async function fetchPublicDealers(): Promise<{
     return { dealers: KAPI_DEALERS, isLive: false };
   }
 }
+
+export interface InquiryPayload {
+  name: string;
+  businessName?: string;
+  phone: string;
+  city: string;
+  role: string;
+  product: string;
+  message?: string;
+}
+
+export async function submitPublicInquiry(payload: InquiryPayload): Promise<{
+  ok: boolean;
+  error?: string;
+}> {
+  try {
+    const res = await fetch(`${API_BASE}/api/public/inquiries`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok || json?.success === false) {
+      return { ok: false, error: json?.error || "Failed to submit inquiry. Please try again." };
+    }
+    return { ok: true };
+  } catch {
+    return {
+      ok: false,
+      error: "Unable to reach the server right now. Please call +91 95729 95730 directly.",
+    };
+  }
+}

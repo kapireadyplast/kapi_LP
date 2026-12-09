@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Building2, Check, Layers } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
+import { SectionLink } from "@/components/SectionLink";
 import { Footer } from "@/components/Footer";
 
 const WORK_SAMPLES = [
@@ -112,13 +113,13 @@ export default function WorkSamplePage() {
                   >
                     View Product Specs
                   </Link>
-                  <Link
-                    href="/#contact"
+                  <SectionLink
+                    sectionId="contact"
                     className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700"
                   >
                     <span>Request Site Sample</span>
                     <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                  </SectionLink>
                 </div>
               </div>
             ))}

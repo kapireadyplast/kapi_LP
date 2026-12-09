@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { KAPI_CONTACT, KAPI_PRODUCTS } from "@/data/kapiData";
 
 export function Footer() {
@@ -50,9 +51,12 @@ export function Footer() {
             <ul className="mt-3 space-y-2 text-sm">
               {KAPI_PRODUCTS.map((p) => (
                 <li key={p.id}>
-                  <a href="#products" className="text-slate-400 transition-colors hover:text-white">
+                  <Link
+                    href={`/products/${p.slug}`}
+                    className="text-slate-400 transition-colors hover:text-white"
+                  >
                     {p.name}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

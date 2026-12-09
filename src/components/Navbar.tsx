@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Menu,
   X,
@@ -21,6 +21,7 @@ import { fetchPublicProducts } from "@/lib/kapiApi";
 
 export function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [pagesOpen, setPagesOpen] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
@@ -71,11 +72,32 @@ export function Navbar() {
         : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
     }`;
 
+  const handleLogoOrHomeClick = (e: React.MouseEvent) => {
+    setMobileOpen(false);
+    if (pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
+  const handleSectionClick = (e: React.MouseEvent, sectionId: string) => {
+    e.preventDefault();
+    setMobileOpen(false);
+    setPagesOpen(false);
+    if (pathname === "/") {
+      document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth" });
+    } else {
+      sessionStorage.setItem("kapi_scroll_target", sectionId);
+      router.push("/");
+    }
+  };
+
   return (
     <header className="sticky top-0 z-50 border-b border-slate-200 bg-white/95 backdrop-blur-sm">
       <div className="mx-auto flex h-[70px] max-w-[1380px] items-center justify-between px-4 sm:px-6 lg:px-10">
         <Link
           href="/"
+          onClick={handleLogoOrHomeClick}
           className="flex shrink-0 items-center focus:outline-none focus-visible:ring-1 focus-visible:ring-blue-600"
         >
           <img
@@ -86,7 +108,7 @@ export function Navbar() {
         </Link>
 
         <nav className="hidden items-center gap-1 lg:flex">
-          <Link href="/" className={navLinkClass(isHome)}>
+          <Link href="/" onClick={handleLogoOrHomeClick} className={navLinkClass(isHome)}>
             Home
           </Link>
 
@@ -146,7 +168,7 @@ export function Navbar() {
                   </Link>
                   <Link
                     href="/#supply-chain"
-                    onClick={() => setPagesOpen(false)}
+                    onClick={(e) => handleSectionClick(e, "supply-chain")}
                     className="flex items-center gap-2.5 border-t border-slate-100 px-4 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus:outline-none"
                   >
                     <Network className="h-4 w-4 text-blue-600" />
@@ -218,11 +240,19 @@ export function Navbar() {
             )}
           </div>
 
-          <Link href="/#about" className={navLinkClass(false)}>
+          <Link
+            href="/#about"
+            onClick={(e) => handleSectionClick(e, "about")}
+            className={navLinkClass(false)}
+          >
             About Us
           </Link>
 
-          <Link href="/#contact" className={navLinkClass(false)}>
+          <Link
+            href="/#contact"
+            onClick={(e) => handleSectionClick(e, "contact")}
+            className={navLinkClass(false)}
+          >
             Contact
           </Link>
         </nav>
@@ -237,6 +267,7 @@ export function Navbar() {
           </a>
           <Link
             href="/#contact"
+            onClick={(e) => handleSectionClick(e, "contact")}
             className="inline-flex items-center gap-1.5 rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700 focus:outline-none"
           >
             <span>Contact Us</span>
@@ -281,7 +312,7 @@ export function Navbar() {
       {mobileOpen && (
         <div className="border-t border-slate-200 bg-white px-4 py-4 lg:hidden">
           <div className="flex flex-col gap-1.5">
-            <Link href="/" onClick={() => setMobileOpen(false)} className={navLinkClass(isHome)}>
+            <Link href="/" onClick={handleLogoOrHomeClick} className={navLinkClass(isHome)}>
               Home
             </Link>
             <Link
@@ -349,10 +380,18 @@ export function Navbar() {
               )}
             </div>
 
-            <Link href="/#about" onClick={() => setMobileOpen(false)} className={navLinkClass(false)}>
+            <Link
+              href="/#about"
+              onClick={(e) => handleSectionClick(e, "about")}
+              className={navLinkClass(false)}
+            >
               About Us
             </Link>
-            <Link href="/#contact" onClick={() => setMobileOpen(false)} className={navLinkClass(false)}>
+            <Link
+              href="/#contact"
+              onClick={(e) => handleSectionClick(e, "contact")}
+              className={navLinkClass(false)}
+            >
               Contact
             </Link>
 
@@ -366,7 +405,7 @@ export function Navbar() {
               </a>
               <Link
                 href="/#contact"
-                onClick={() => setMobileOpen(false)}
+                onClick={(e) => handleSectionClick(e, "contact")}
                 className="inline-flex items-center justify-center gap-1.5 rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white"
               >
                 <span>Contact Us</span>
