@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, Check, Package, ShieldCheck } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
+import { SectionLink } from "@/components/SectionLink";
 import { Footer } from "@/components/Footer";
 import { KAPI_PRODUCTS, ProductItem } from "@/data/kapiData";
 import { fetchPublicProducts } from "@/lib/kapiApi";
@@ -138,13 +139,14 @@ export default function ProductDetailPage() {
                 )}
 
                 <div className="mt-8 flex flex-wrap gap-3 border-t border-slate-100 pt-6">
-                  <Link
-                    href="/#contact"
+                  <SectionLink
+                    sectionId="contact"
+                    productName={product.name}
                     className="inline-flex items-center gap-2 rounded bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
                   >
                     <span>Request Bulk / Dealer Quote</span>
                     <ArrowRight className="h-4 w-4" />
-                  </Link>
+                  </SectionLink>
                   <Link
                     href="/distributors-dealers"
                     className="inline-flex items-center gap-2 rounded border border-slate-300 bg-white px-5 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"

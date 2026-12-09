@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Navbar } from "@/components/Navbar";
 import { HeroSection } from "@/components/HeroSection";
 import { BrandMarqueeStrip } from "@/components/BrandMarqueeStrip";
@@ -19,6 +19,28 @@ import { Footer } from "@/components/Footer";
 export default function HomePage() {
   const [selectedProduct, setSelectedProduct] = useState("");
   const [prefilledMessage, setPrefilledMessage] = useState("");
+
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+
+    const pendingProduct = sessionStorage.getItem("kapi_selected_product");
+    if (pendingProduct) {
+      setSelectedProduct(pendingProduct);
+      sessionStorage.removeItem("kapi_selected_product");
+    }
+
+    const target = sessionStorage.getItem("kapi_scroll_target");
+    if (target) {
+      sessionStorage.removeItem("kapi_scroll_target");
+      setTimeout(() => {
+        document.getElementById(target)?.scrollIntoView({ behavior: "smooth" });
+      }, 120);
+    }
+
+    if (window.location.hash) {
+      window.history.replaceState(null, "", window.location.pathname);
+    }
+  }, []);
 
   const handleSelectProduct = (productName: string, note = "") => {
     setSelectedProduct(productName);

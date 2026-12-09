@@ -104,19 +104,25 @@ export function HeroSection() {
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-3">
-              <a
-                href="#products"
+              <button
+                type="button"
+                onClick={() =>
+                  document.getElementById("products")?.scrollIntoView({ behavior: "smooth" })
+                }
                 className="inline-flex items-center gap-2 rounded bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700"
               >
                 <span>Explore Products</span>
                 <ArrowRight className="h-4 w-4" />
-              </a>
-              <a
-                href="#contact"
+              </button>
+              <button
+                type="button"
+                onClick={() =>
+                  document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" })
+                }
                 className="inline-flex items-center gap-2 rounded border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-medium text-white backdrop-blur-xs transition-colors hover:bg-white/20"
               >
                 <span>Distributor Inquiry</span>
-              </a>
+              </button>
             </div>
           </div>
 

@@ -6,6 +6,7 @@ import { Check, ArrowRight, Package } from "lucide-react";
 import { KAPI_PRODUCTS, ProductItem } from "@/data/kapiData";
 import { fetchPublicProducts } from "@/lib/kapiApi";
 import { Reveal } from "@/components/Reveal";
+import { SectionLink } from "@/components/SectionLink";
 
 interface ProductCatalogProps {
   onSelectProduct?: (productName: string) => void;
@@ -153,13 +154,14 @@ export function ProductCatalog({ onSelectProduct }: ProductCatalogProps) {
                     <ArrowRight className="h-3.5 w-3.5" />
                   </button>
                 ) : (
-                  <Link
-                    href={`/?product=${encodeURIComponent(product.name)}#contact`}
+                  <SectionLink
+                    sectionId="contact"
+                    productName={product.name}
                     className="inline-flex items-center gap-1 text-sm font-medium text-blue-600 hover:text-blue-700"
                   >
                     <span>Request Quote</span>
                     <ArrowRight className="h-3.5 w-3.5" />
-                  </Link>
+                  </SectionLink>
                 )}
               </div>
               </article>
