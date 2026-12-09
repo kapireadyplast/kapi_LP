@@ -178,7 +178,11 @@ export function Navbar() {
 
             {productsOpen && (
               <div className="absolute top-full left-0 z-50 pt-1.5">
-                <div className="w-[640px] rounded-md border border-slate-200 bg-white py-1.5 shadow-sm">
+                <div
+                  className={`rounded-md border border-slate-200 bg-white py-1.5 shadow-sm ${
+                    products.length > 4 ? "w-[640px]" : "min-w-[290px] max-w-[360px]"
+                  }`}
+                >
                   <Link
                     href="/products"
                     onClick={() => setProductsOpen(false)}
@@ -187,7 +191,11 @@ export function Navbar() {
                     <span>All Products ({products.length})</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
-                  <div className="kapi-thin-scroll grid max-h-[70vh] grid-cols-2 gap-x-2 overflow-y-auto p-1.5">
+                  <div
+                    className={`kapi-thin-scroll grid max-h-[70vh] overflow-y-auto p-1.5 ${
+                      products.length > 4 ? "grid-cols-2 gap-x-2" : "grid-cols-1"
+                    }`}
+                  >
                     {products.map((product) => (
                       <Link
                         key={product.id}
