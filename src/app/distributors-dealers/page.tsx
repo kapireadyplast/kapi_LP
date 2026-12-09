@@ -5,6 +5,7 @@ import Link from "next/link";
 import { MapPin, Phone, Search, Warehouse, Store, ArrowUpRight } from "lucide-react";
 import { Navbar } from "@/components/Navbar";
 import { PageHeroBanner } from "@/components/PageHeroBanner";
+import { SectionLink } from "@/components/SectionLink";
 import { Footer } from "@/components/Footer";
 import { KAPI_DEALERS, DealerItem } from "@/data/kapiData";
 import { fetchPublicDealers } from "@/lib/kapiApi";
@@ -64,13 +65,13 @@ export default function DistributorsDealersPage() {
                 ? "Live Portal Network"
                 : "Verified Gujarat Network"}
             </span>
-            <Link
-              href="/#contact"
+            <SectionLink
+              sectionId="contact"
               className="inline-flex items-center gap-1.5 rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-blue-700"
             >
               <span>Become a Partner</span>
               <ArrowUpRight className="h-4 w-4" />
-            </Link>
+            </SectionLink>
           </div>
         </PageHeroBanner>
 

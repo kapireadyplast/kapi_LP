@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { MapPin, Phone, Mail, CheckCircle2, Send } from "lucide-react";
 import { KAPI_CONTACT, KAPI_PRODUCTS, ProductItem } from "@/data/kapiData";
-import { fetchPublicProducts } from "@/lib/kapiApi";
+import { fetchPublicProducts, submitPublicInquiry } from "@/lib/kapiApi";
 import { CustomSelect } from "@/components/CustomSelect";
 
 const INQUIRY_ROLE_OPTIONS = [
@@ -32,6 +32,7 @@ export function ContactInquirySection({
     message: "",
   });
   const [error, setError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
@@ -61,7 +62,7 @@ export function ContactInquirySection({
     }
   }, [selectedProduct, prefilledMessage]);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanedPhone = formState.phone.replace(/\D/g, "");
 
@@ -79,6 +80,23 @@ export function ContactInquirySection({
     }
 
     setError("");
+    setSubmitting(true);
+    const result = await submitPublicInquiry({
+      name: formState.name.trim(),
+      businessName: formState.businessName.trim(),
+      phone: cleanedPhone,
+      city: formState.city.trim(),
+      role: formState.role,
+      product: formState.product,
+      message: formState.message.trim(),
+    });
+    setSubmitting(false);
+
+    if (!result.ok) {
+      setError(result.error || "Failed to submit inquiry.");
+      return;
+    }
+
     setSubmitted(true);
   };
 
@@ -293,10 +311,11 @@ export function ContactInquirySection({
 
                   <button
                     type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 sm:w-auto"
+                    disabled={submitting}
+                    className="inline-flex w-full items-center justify-center gap-2 rounded bg-blue-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-blue-700 disabled:opacity-60 sm:w-auto"
                   >
                     <Send className="h-4 w-4" />
-                    <span>Submit Inquiry</span>
+                    <span>{submitting ? "Submitting..." : "Submit Inquiry"}</span>
                   </button>
                 </form>
               )}
