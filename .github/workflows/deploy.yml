@@ -1,0 +1,27 @@
+name: Deploy Landing Page to VPS
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Deploy landing page via SSH
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.VPS_HOST }}
+          username: ${{ secrets.VPS_USER }}
+          key: ${{ secrets.VPS_DEPLOY_KEY }}
+          script: |
+            cd /var/www/kapi/lp
+            git fetch origin
+            git reset --hard origin/main
+            npm install
+            npm run build
+            pm2 restart kapi-lp
+            echo "Landing Page deployed successfully"
